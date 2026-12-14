@@ -87,7 +87,12 @@
       }
       .initial-downloads .btn--primary { background: #245de0; }
       .initial-downloads p:last-child { color: #c9cfdf; font-size: .875rem; }
-      @media (max-width: 639px) { .initial-downloads a { width: 100%; } }
+      .initial-mobile { display: none; }
+      @media (max-width: 639px) {
+        .initial-downloads a { width: 100%; }
+        .initial-desktop { display: none; }
+        .initial-mobile { display: block; }
+      }
     </style>
     <title>Lingo | In-game chat translation</title>
     <script type="application/ld+json">

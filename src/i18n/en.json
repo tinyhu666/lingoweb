@@ -42,9 +42,16 @@
     "title": "Type in your language.\nChat in theirs.",
     "subtitleBefore": "Type your message in game chat and press ",
     "subtitleAfter": ". Check the translation, then hit Enter to send it.",
+    "or": "or",
+    "mobile": {
+      "intro": "Type your message in game chat.",
+      "press": "Press",
+      "action": "",
+      "confirm": "Check the translation, then hit Enter."
+    },
     "downloadWindows": "Download for Windows",
     "downloadMac": "Download for Mac",
-    "note": "Free to use · No account needed · Internet required",
+    "note": "Free · No sign-up · Internet required",
     "facts": {
       "hotkey": "Shortcut",
       "languages": "Languages",

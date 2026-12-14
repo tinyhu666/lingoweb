@@ -42,13 +42,26 @@ function Hero({ release, preferredPlatform }: HeroProps) {
           {t('hero.title')}
         </h1>
 
-        <p className="hero-copy mt-6 max-w-[40rem]">
-          {t('hero.subtitleBefore')}
-          <span className="whitespace-nowrap">
-            <Kbd keys={hotkey} size="sm" />
-            {preferredPlatform === 'unknown' && <> / <Kbd keys={getTranslationHotkey('macos')} size="sm" /></>}
+        <p className="hero-copy mt-6">
+          <span className="hidden sm:block">
+            {t('hero.subtitleBefore')}
+            <span className="hero-shortcut">
+              <Kbd keys={hotkey} size="sm" />
+              {preferredPlatform === 'unknown' && <>{t('hero.or')}<Kbd keys={getTranslationHotkey('macos')} size="sm" /></>}
+            </span>
+            {t('hero.subtitleAfter')}
           </span>
-          {t('hero.subtitleAfter')}
+          <span className="flex flex-col items-center sm:hidden">
+            <span>{t('hero.mobile.intro')}</span>
+            <span className="hero-action">
+              <span>{t('hero.mobile.press')}</span>
+              <Kbd keys={getTranslationHotkey('windows')} size="sm" />
+              <span>{t('hero.or')}</span>
+              <Kbd keys={getTranslationHotkey('macos')} size="sm" />
+              {t('hero.mobile.action')}
+            </span>
+            <span>{t('hero.mobile.confirm')}</span>
+          </span>
         </p>
 
         <div className="relative z-10 mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap">
@@ -77,7 +90,7 @@ function Hero({ release, preferredPlatform }: HeroProps) {
           })}
         </div>
 
-        <p className="mt-4 text-sm text-ink-1">
+        <p className="mt-4 text-balance text-sm text-ink-1">
           {t('hero.note')}
         </p>
 

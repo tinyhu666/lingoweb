@@ -307,21 +307,20 @@ function DemoStage({ hotkeyKeys, className }: DemoStageProps) {
         </b>
       </div>
 
+      <div aria-hidden="true" className="stage__keys" ref={keysRef}>
+        <Kbd keys={hotkeyKeys} />
+      </div>
+      <div aria-hidden="true" className="stage__keys" ref={enterRef}>
+        <Kbd keys={['Enter ↵']} />
+      </div>
+
       <div className="stage__left">
         <div aria-hidden="true" className="stage__log" ref={logRef} />
-        <div className="stage__inputwrap">
-          <div aria-hidden="true" className="stage__input" ref={inputRef}>
-            <span className="ch">[ALLIES]</span>
-            <span className="stage__text" ref={textRef} />
-            <span className="stage__caret" />
-            <span className="stage__sweep" ref={sweepRef} />
-          </div>
-          <div aria-hidden="true" className="stage__keys" ref={keysRef}>
-            <Kbd keys={hotkeyKeys} />
-          </div>
-          <div aria-hidden="true" className="stage__keys" ref={enterRef}>
-            <Kbd keys={['Enter ↵']} />
-          </div>
+        <div aria-hidden="true" className="stage__input" ref={inputRef}>
+          <span className="ch">[ALLIES]</span>
+          <span className="stage__text" ref={textRef} />
+          <span className="stage__caret" />
+          <span className="stage__sweep" ref={sweepRef} />
         </div>
       </div>
 

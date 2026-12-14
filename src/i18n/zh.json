@@ -42,6 +42,13 @@
     "title": "用中文打字，\n和外服队友聊天",
     "subtitleBefore": "在聊天框里打好字，按",
     "subtitleAfter": "翻译。确认译文后，按回车发送。",
+    "or": "或",
+    "mobile": {
+      "intro": "在聊天框里输入文字",
+      "press": "按",
+      "action": "翻译",
+      "confirm": "确认译文后，按回车发送"
+    },
     "downloadWindows": "下载 Windows 版",
     "downloadMac": "下载 Mac 版",
     "note": "免费使用 · 无需注册 · 翻译时需要联网",
@@ -199,7 +206,7 @@
       },
       {
         "title": "按翻译快捷键",
-        "desc": "默认 macOS ⌘+T、Windows Alt+T，可自定义。"
+        "desc": "Windows 用 Alt+T，Mac 用 ⌘+T。\n你也可以自定义快捷键。"
       },
       {
         "title": "检查译文，按回车发送",

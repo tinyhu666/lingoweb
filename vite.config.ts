@@ -24,7 +24,8 @@ function initialDownloads(downloads: { windows: string; macos: string }) {
     return `<div lang="${lang}" class="initial-downloads">
       <strong>Lingo · ${hero.eyebrow}</strong>
       <h1>${hero.title}</h1>
-      <p>${hero.subtitleBefore}<span>Alt + T / ⌘ + T</span>${hero.subtitleAfter}</p>
+      <p class="initial-desktop">${hero.subtitleBefore}<span>Alt + T ${hero.or} ⌘ + T</span>${hero.subtitleAfter}</p>
+      <p class="initial-mobile">${hero.mobile.intro}<br>${hero.mobile.press} <span>Alt + T</span> ${hero.or} <span>⌘ + T</span> ${hero.mobile.action}<br>${hero.mobile.confirm}</p>
       <div>
         <a class="btn--primary" href="${windows}">${hero.downloadWindows} (.exe)</a>
         <a href="${mac}">${hero.downloadMac}<small>${hero.macChip}</small></a>

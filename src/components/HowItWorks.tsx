@@ -183,6 +183,10 @@ function HowItWorks({ preferredPlatform }: { preferredPlatform: PlatformId }) {
                 {t('howItWorks.hud.clock')} · <b>{t('howItWorks.hud.roshan')}</b>
               </span>
             </div>
+            <div className={cn('tutorial__keys', keysVisible && 'tutorial__keys--on')}>
+              <Kbd keys={hotkeyKeys} pressed={pressed} size="sm" />
+              <span>{keyMessage}</span>
+            </div>
             <div className="tutorial__log">
               {log.map((line) => (
                 <div key={`${line.who}${line.text}`}>
@@ -194,10 +198,6 @@ function HowItWorks({ preferredPlatform }: { preferredPlatform: PlatformId }) {
               <span className="ch">{t('howItWorks.channel')}</span>
               <span className="min-w-0 break-words">{typed}</span>
               <span className="stage__caret" />
-            </div>
-            <div className={cn('tutorial__keys', keysVisible && 'tutorial__keys--on')}>
-              <Kbd keys={hotkeyKeys} pressed={pressed} size="sm" />
-              <span>{keyMessage}</span>
             </div>
           </div>
         </div>
