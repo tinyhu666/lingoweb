@@ -2,15 +2,15 @@
 
 Official landing page for [Lingo](https://lingo.ink), the AI in-game chat translation client for Windows and macOS.
 
-The site mirrors the client's 1.0 "Arena HUD" design language: the same azure token set and logo, bundled Manrope / Chakra Petch / JetBrains Mono fonts, and a port of the client's looping translation demo, style picker and replayable tutorial.
+The site mirrors the client's 1.0 "Arena HUD" design language: the same azure token set and logo, local system fonts, and a port of the client's looping translation demo, style picker and replayable tutorial.
 
 ## Stack
 
 - React 19 + TypeScript + Vite 6
 - Tailwind CSS 4 (utilities) on top of a token-based stylesheet in `src/index.css`
-- motion for reveal animations
+- CSS and native browser animations
 - react-i18next / i18next with `zh`, `en` and `ru` copy in `src/i18n`
-- lucide-react icons, `@fontsource` web fonts
+- lucide-react icons
 
 ## Development
 

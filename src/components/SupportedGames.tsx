@@ -35,7 +35,7 @@ function SupportedGames() {
               <div className="flex flex-col gap-3 p-5 sm:p-6">
                 <div className="flex items-center gap-3">
                   <span className="game-badge">
-                    <img alt="" className={game.iconFit === 'contain' ? 'is-contain' : undefined} src={game.icon} />
+                    <img alt="" loading="lazy" className={game.iconFit === 'contain' ? 'is-contain' : undefined} src={game.icon} />
                   </span>
                   <h3 className={cn('m-0 font-extrabold text-ink-0', game.featured ? 'text-2xl sm:text-3xl' : 'text-xl')}>{t(`games.items.${game.key}.name`)}</h3>
                 </div>

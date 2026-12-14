@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
 import { ArrowDown, ChevronDown, Download } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import DemoStage from '@/components/DemoStage'
@@ -19,19 +18,9 @@ type HeroProps = {
 
 function Hero({ release, preferredPlatform }: HeroProps) {
   const { t } = useTranslation()
-  const reduceMotion = useReducedMotion()
   const hotkey = getTranslationHotkey(preferredPlatform)
   const primary: Exclude<PlatformId, 'unknown'> = preferredPlatform === 'macos' ? 'macos' : 'windows'
   const secondary: Exclude<PlatformId, 'unknown'> = primary === 'macos' ? 'windows' : 'macos'
-
-  const reveal = (delay: number) =>
-    reduceMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y: 18 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.65, delay, ease: [0.2, 0.8, 0.2, 1] as const },
-        }
 
   return (
     <section className="relative isolate overflow-hidden pb-14 pt-28 sm:pt-32 lg:pb-20 lg:pt-36" id="top">
@@ -43,26 +32,26 @@ function Hero({ release, preferredPlatform }: HeroProps) {
       </div>
 
       <div className="page-shell flex flex-col items-center text-center">
-        <motion.div {...reveal(0)}>
+        <div>
           <Chip dot hud tone="acc">
             {t('hero.eyebrow')}
           </Chip>
-        </motion.div>
+        </div>
 
-        <motion.h1 className="hero-title mt-6 max-w-[24ch]" {...reveal(0.08)}>
+        <h1 className="hero-title mt-6 max-w-[24ch]">
           {t('hero.title')}
-        </motion.h1>
+        </h1>
 
-        <motion.p className="hero-copy mt-6 max-w-[40rem]" {...reveal(0.16)}>
+        <p className="hero-copy mt-6 max-w-[40rem]">
           {t('hero.subtitleBefore')}
           <span className="whitespace-nowrap">
             <Kbd keys={hotkey} size="sm" />
             {preferredPlatform === 'unknown' && <> / <Kbd keys={getTranslationHotkey('macos')} size="sm" /></>}
           </span>
           {t('hero.subtitleAfter')}
-        </motion.p>
+        </p>
 
-        <motion.div className="relative z-10 mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap" {...reveal(0.24)}>
+        <div className="relative z-10 mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap">
           {[primary, secondary].map((platform) => {
             const variant = platform === primary ? 'primary' : 'secondary'
             const content = (
@@ -86,17 +75,17 @@ function Hero({ release, preferredPlatform }: HeroProps) {
               </Button>
             )
           })}
-        </motion.div>
+        </div>
 
-        <motion.p className="mt-4 text-sm text-ink-1" {...reveal(0.3)}>
+        <p className="mt-4 text-sm text-ink-1">
           {t('hero.note')}
-        </motion.p>
+        </p>
 
-        <motion.div className="mt-12 w-full max-w-[56rem]" {...reveal(0.36)}>
+        <div className="mt-12 w-full max-w-[56rem]">
           <DemoStage hotkeyKeys={hotkey} />
-        </motion.div>
+        </div>
 
-        <motion.div className="mt-4 grid w-full max-w-[56rem] grid-cols-2 gap-3 sm:grid-cols-4" {...reveal(0.46)}>
+        <div className="mt-4 grid w-full max-w-[56rem] grid-cols-2 gap-3 sm:grid-cols-4">
           <div className="fact">
             <span className="fact__label">{t('hero.facts.hotkey')}</span>
             <span className="fact__value">
@@ -115,7 +104,7 @@ function Hero({ release, preferredPlatform }: HeroProps) {
             <span className="fact__label">{t('hero.facts.platforms')}</span>
             <span className="fact__value">{t('hero.facts.platformsValue')}</span>
           </div>
-        </motion.div>
+        </div>
 
         <a
           aria-hidden="true"

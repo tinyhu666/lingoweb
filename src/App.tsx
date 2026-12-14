@@ -29,21 +29,9 @@ function App() {
   // A direct link can arrive before React has mounted the target section.
   useEffect(() => {
     const section = NAV_SECTIONS.find(({ href }) => href === window.location.hash)
-    if (!section) return
-    const target = document.querySelector(section.href)
-    const controller = new AbortController()
-    const align = () => {
-      if (!controller.signal.aborted && window.location.hash === section.href) {
-        target?.scrollIntoView({ behavior: 'instant' })
-      }
+    if (section) {
+      document.querySelector(section.href)?.scrollIntoView({ behavior: 'instant' })
     }
-    align()
-    // A late web font can reflow the preceding sections. Respect manual scrolling.
-    for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
-      window.addEventListener(event, () => controller.abort(), { signal: controller.signal, passive: true })
-    }
-    void document.fonts.ready.then(align).finally(() => controller.abort())
-    return () => controller.abort()
   }, [])
 
   useEffect(() => {

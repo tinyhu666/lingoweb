@@ -44,6 +44,13 @@
     <link rel="alternate" hreflang="zh-CN" href="https://lingo.ink/?lng=zh" />
     <link rel="alternate" hreflang="ru" href="https://lingo.ink/?lng=ru" />
     <link rel="alternate" hreflang="x-default" href="https://lingo.ink/" />
+    <style>
+      html:lang(en) .initial-downloads:not(:lang(en)),
+      html:lang(zh) .initial-downloads:not(:lang(zh)),
+      html:lang(ru) .initial-downloads:not(:lang(ru)) {
+        display: none;
+      }
+    </style>
     <title>Lingo | In-game chat translation</title>
     <script type="application/ld+json">
       {
@@ -65,7 +72,34 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="relative isolate min-h-screen overflow-hidden pt-28 sm:pt-32 lg:pt-36">
+        <div class="hero-backdrop">
+          <picture>
+            <source media="(max-width: 639px)" srcset="/src/assets/backdrops/hero-heroes-sm.jpg" />
+            <img alt="" decoding="async" fetchpriority="low" src="/src/assets/backdrops/hero-heroes.jpg" />
+          </picture>
+        </div>
+        <!-- initial-downloads -->
+      </main>
+    </div>
+    <script>
+      // Match the app's locale before the main bundle arrives.
+      let saved
+      try { saved = localStorage.getItem('lingoweb.locale') } catch {}
+      const locale = [new URLSearchParams(location.search).get('lng'), saved, ...navigator.languages]
+        .map(value => value?.split('-')[0].toLowerCase())
+        .find(value => ['zh', 'en', 'ru'].includes(value))
+      document.documentElement.lang = locale === 'zh' ? 'zh-CN' : locale || 'en'
+      if (/macintosh|mac os x/i.test(navigator.userAgent) && !/iphone|ipad|android/i.test(navigator.userAgent)) {
+        for (const hero of document.querySelectorAll('.initial-downloads')) {
+          const [windows, mac] = hero.querySelectorAll('a')
+          windows.before(mac)
+          windows.classList.remove('btn--primary')
+          mac.classList.add('btn--primary')
+        }
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

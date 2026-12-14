@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
-import { useReducedMotion } from 'motion/react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { ArrowRight, Check } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import AnimatedSection from '@/components/ui/AnimatedSection'
@@ -13,10 +12,17 @@ const STYLE_ABBR = { auto: 'NOR', pro: 'PRO', toxic: 'TOX' } as const
 
 type StyleId = (typeof STYLE_IDS)[number]
 
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+function subscribeToMotion(onChange: () => void) {
+  reducedMotion.addEventListener('change', onChange)
+  return () => reducedMotion.removeEventListener('change', onChange)
+}
+
 /** The translation style picker from the client, with its live typed preview. */
 function Styles() {
   const { t } = useTranslation()
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = useSyncExternalStore(subscribeToMotion, () => reducedMotion.matches)
   const [active, setActive] = useState<StyleId>('auto')
   const [typed, setTyped] = useState('')
   const tokenRef = useRef(0)

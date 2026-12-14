@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { AnimatePresence, motion } from 'motion/react'
 import { Download, Menu, X } from 'lucide-react'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
 import BrandLogo from '@/components/ui/BrandLogo'
@@ -139,52 +138,40 @@ function Navbar() {
         </div>
       </header>
 
-      <AnimatePresence>
-        {menuOpen ? (
-          <motion.button
-            animate={{ opacity: 1 }}
-            aria-label={t('navbar.closeMenu')}
-            tabIndex={-1}
-            className="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm lg:hidden"
-            exit={{ opacity: 0 }}
-            initial={{ opacity: 0 }}
-            onClick={() => setMenuOpen(false)}
-            transition={{ duration: 0.2 }}
-            type="button"
-          />
-        ) : null}
-      </AnimatePresence>
+      {menuOpen ? (
+        <button
+          aria-label={t('navbar.closeMenu')}
+          tabIndex={-1}
+          className="menu-backdrop fixed inset-0 z-30 bg-black/60 backdrop-blur-sm lg:hidden"
+          onClick={() => setMenuOpen(false)}
+          type="button"
+        />
+      ) : null}
 
-      <AnimatePresence>
-        {menuOpen ? (
-          <motion.div
-            animate={{ opacity: 1, y: 0 }}
-            id="mobile-menu"
-            className="fixed inset-x-0 top-20 z-40 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain pb-3 lg:hidden"
-            exit={{ opacity: 0, y: -10 }}
-            initial={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}>
-            <div className="page-shell">
-              <div className="surface surface-glass p-3">
-                <nav className="flex flex-col gap-1">
-                  {NAV_SECTIONS.filter((item) => item.key !== 'download').map((item) => (
-                    <a className="nav-link h-11 text-[1rem]" href={item.href} key={item.key} onClick={() => setMenuOpen(false)}>
-                      {t(`navbar.links.${item.key}`)}
-                    </a>
-                  ))}
-                </nav>
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/8 pt-3">
-                  <LanguageSwitcher />
-                  <a className="btn btn--primary btn--sm" href="#download" onClick={() => setMenuOpen(false)}>
-                    <Download />
-                    {t('navbar.download')}
+      {menuOpen ? (
+        <div
+          id="mobile-menu"
+          className="fixed inset-x-0 top-20 z-40 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain pb-3 lg:hidden">
+          <div className="page-shell">
+            <div className="surface surface-glass p-3">
+              <nav className="flex flex-col gap-1">
+                {NAV_SECTIONS.filter((item) => item.key !== 'download').map((item) => (
+                  <a className="nav-link h-11 text-[1rem]" href={item.href} key={item.key} onClick={() => setMenuOpen(false)}>
+                    {t(`navbar.links.${item.key}`)}
                   </a>
-                </div>
+                ))}
+              </nav>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/8 pt-3">
+                <LanguageSwitcher />
+                <a className="btn btn--primary btn--sm" href="#download" onClick={() => setMenuOpen(false)}>
+                  <Download />
+                  {t('navbar.download')}
+                </a>
               </div>
             </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+          </div>
+        </div>
+      ) : null}
     </>
   )
 }

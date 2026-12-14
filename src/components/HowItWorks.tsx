@@ -175,7 +175,8 @@ function HowItWorks({ preferredPlatform }: { preferredPlatform: PlatformId }) {
             </div>
           </div>
 
-          <div aria-hidden="true" className="tutorial__stage" ref={stageRef} style={{ backgroundImage: `url(${panoramaImage})` }}>
+          <div aria-hidden="true" className="tutorial__stage" ref={stageRef}>
+            <img alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" decoding="async" loading="lazy" src={panoramaImage} />
             <div className="tutorial__hud">
               <span>{t('howItWorks.hud.score')}</span>
               <span>

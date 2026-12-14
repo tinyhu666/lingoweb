@@ -11,7 +11,7 @@ export default function MicrosoftStoreBadge() {
   const src = language === 'zh' ? chinese : language === 'ru' ? russian : english
   return (
     <a className="inline-flex rounded-md" href={`${MICROSOFT_STORE_URL}?hl=${storeLanguage}`} target="_blank" rel="noreferrer">
-      <img src={src} width={161} height={44} alt={t('download.windows.store')} />
+      <img loading="lazy" src={src} width={161} height={44} alt={t('download.windows.store')} />
     </a>
   )
 }
