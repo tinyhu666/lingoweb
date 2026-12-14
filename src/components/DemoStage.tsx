@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import Kbd from '@/components/ui/Kbd'
-import stagePhoto from '@/assets/backdrops/stage-dota2.jpg'
+import stagePhoto from '@/assets/backdrops/stage-dota2.webp'
 import minimapPhoto from '@/assets/backdrops/minimap-dota2.jpg'
 import { cn } from '@/lib/cn'
 

@@ -50,6 +50,44 @@
       html:lang(ru) .initial-downloads:not(:lang(ru)) {
         display: none;
       }
+      /* Remains usable even if either the stylesheet or the app fails to arrive. */
+      body:has(.initial-downloads) { margin: 0; background: #0a0c12; }
+      .initial-downloads {
+        padding: clamp(7rem, 12vw, 9rem) 1.25rem 2rem;
+        background: radial-gradient(ellipse at top, #182441, #0a0c12 75%);
+        color: #f4f6fc;
+        text-align: center;
+        font: 1rem/1.6 system-ui, sans-serif;
+      }
+      .initial-downloads strong { color: #82bdff; font-size: .88rem; }
+      .initial-downloads h1 {
+        max-width: 24ch;
+        margin: 1.5rem auto;
+        font: 800 clamp(2.35rem, 7vw, 4.4rem)/1.06 system-ui, sans-serif;
+        letter-spacing: -.03em;
+        text-wrap: balance;
+        white-space: pre-line;
+      }
+      .initial-downloads p { max-width: 40rem; margin: 1rem auto; text-wrap: balance; }
+      .initial-downloads span { white-space: nowrap; }
+      .initial-downloads div { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 2rem; }
+      .initial-downloads a {
+        display: grid;
+        align-content: center;
+        box-sizing: border-box;
+        min-height: 52px;
+        padding: .4rem 1.5rem;
+        border: 1px solid #ffffff38;
+        border-radius: 14px;
+        background: #161a27;
+        color: white;
+        font-weight: 600;
+        line-height: 1.25;
+        text-decoration: none;
+      }
+      .initial-downloads .btn--primary { background: #245de0; }
+      .initial-downloads p:last-child { color: #c9cfdf; font-size: .875rem; }
+      @media (max-width: 639px) { .initial-downloads a { width: 100%; } }
     </style>
     <title>Lingo | In-game chat translation</title>
     <script type="application/ld+json">
@@ -73,8 +111,7 @@
   </head>
   <body>
     <div id="root">
-      <main class="relative isolate min-h-screen overflow-hidden pt-28 sm:pt-32 lg:pt-36">
-        <div aria-hidden="true" class="hero-backdrop"></div>
+      <main>
         <!-- initial-downloads -->
       </main>
     </div>

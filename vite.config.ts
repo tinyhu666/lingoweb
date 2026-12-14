@@ -21,17 +21,15 @@ function initialDownloads(downloads: { windows: string; macos: string }) {
 
   return ['en', 'zh', 'ru'].map((lang) => {
     const { hero } = JSON.parse(readFileSync(`src/i18n/${lang}.json`, 'utf8'))
-    return `<div lang="${lang}" class="initial-downloads page-shell flex flex-col items-center text-center">
-      <div><span class="lg-chip lg-chip--acc lg-chip--hud">Lingo · ${hero.eyebrow}</span></div>
-      <h1 class="hero-title mt-6 max-w-[24ch]">${hero.title}</h1>
-      <p class="hero-copy mt-6 max-w-[40rem]">${hero.subtitleBefore}<span class="whitespace-nowrap">Alt + T / ⌘ + T</span>${hero.subtitleAfter}</p>
-      <div class="mt-8 flex w-full flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
-        <a class="btn btn--lg btn--primary" href="${windows}">${hero.downloadWindows} (.exe)</a>
-        <a class="btn btn--lg" href="${mac}"><span class="flex flex-col leading-tight">
-          ${hero.downloadMac}<span class="text-xs font-medium">${hero.macChip}</span>
-        </span></a>
+    return `<div lang="${lang}" class="initial-downloads">
+      <strong>Lingo · ${hero.eyebrow}</strong>
+      <h1>${hero.title}</h1>
+      <p>${hero.subtitleBefore}<span>Alt + T / ⌘ + T</span>${hero.subtitleAfter}</p>
+      <div>
+        <a class="btn--primary" href="${windows}">${hero.downloadWindows} (.exe)</a>
+        <a href="${mac}">${hero.downloadMac}<small>${hero.macChip}</small></a>
       </div>
-      <p class="mt-4 text-sm text-ink-1">${hero.note}</p>
+      <p>${hero.note}</p>
     </div>`
   }).join('\n')
 }
@@ -41,6 +39,21 @@ export default defineConfig({
   build: { rollupOptions: { input: ['index.html', 'privacy.html'] } },
   plugins: [
     react(),
+    {
+      name: 'lingo-nonblocking-styles',
+      apply: 'build',
+      transformIndexHtml: {
+        order: 'post',
+        handler(html, ctx) {
+          if (ctx.path !== '/index.html') return html
+          // Fetch the full theme in parallel without holding up the static download links.
+          return html.replace(
+            '<link rel="stylesheet"',
+            `<link rel="stylesheet" media="print" fetchpriority="high" data-app-style onload="this.media='all'"`,
+          )
+        },
+      },
+    },
     tailwindcss(),
     {
       name: 'lingo-public-pages',
