@@ -248,7 +248,7 @@ function DemoStage({ hotkeyKeys, className }: DemoStageProps) {
   return (
     <div className={cn('stage', className)} ref={rootRef}>
       <div aria-hidden="true" className="stage__scene">
-        <div className="stage__photo" style={{ backgroundImage: `url(${stagePhoto})` }} />
+        <img alt="" className="stage__photo" decoding="async" loading="lazy" src={stagePhoto} />
         <div className="stage__shade" />
         <div className="stage__score">
           <span className="stage__team stage__team--a">{SCENE.teamA}</span>
@@ -283,7 +283,7 @@ function DemoStage({ hotkeyKeys, className }: DemoStageProps) {
           </div>
         </div>
         <div className="stage__map">
-          <div className="stage__map-photo" style={{ backgroundImage: `url(${minimapPhoto})` }} />
+          <img alt="" className="stage__map-photo" decoding="async" loading="lazy" src={minimapPhoto} />
           <div className="stage__dots">
             <i className="a" style={{ left: '28%', top: '64%' }} />
             <i className="a" style={{ left: '34%', top: '58%' }} />
