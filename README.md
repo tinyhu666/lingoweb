@@ -30,7 +30,7 @@ npm run preview
 ## Release data
 
 - `src/lib/constants.ts` holds the bundled client version (`APP_VERSION`), release date and stable download aliases.
-- `public/releases/latest-web.json` is the bundled copy of the public release manifest. At build time the GitHub Pages workflow refreshes it from the Tencent COS mirror; the page ignores any manifest older than `APP_VERSION` so it never advertises a superseded release.
+- `public/releases/latest-web.json` is the bundled copy of the public release manifest. At build time the website workflow refreshes it from the Tencent COS mirror. The page ignores any manifest older than `APP_VERSION` so it never advertises a superseded release.
 - The client screenshots in `src/assets/screens` were captured from the 1.0.0 build in all three UI languages.
 
 ## Artwork
@@ -39,11 +39,20 @@ npm run preview
 
 ## Deployment
 
-The repository still includes a GitHub Pages workflow in `.github/workflows/deploy.yml`,
-but Tencent Cloud is now the primary production origin.
+[Publish Lingo website](.github/workflows/deploy.yml) builds the site once and
+publishes it to EdgeOne Makers (project `lingo-ink`) and the GitHub Pages backup.
+EdgeOne serves [lingo.ink](https://lingo.ink) and [www.lingo.ink](https://www.lingo.ink).
 
-- Primary production deploy: the main `Lingo` repository runs
-  `deploy-tencent-website.yml` and uploads `dist/` to the Tencent Cloud server
-- GitHub Pages remains a secondary publish path and should not be treated as the
-  authoritative custom-domain source during the `lingo.ink` migration
-- Production metadata points to `https://lingo.ink/`
+- Push to `main` to publish the official site. Both deployment jobs use the same
+  Pages artifact. EdgeOne omits the Pages-only `CNAME` and adds a content digest
+  at `/edgeone-build.txt`. The job checks this digest on both production hosts.
+- Every six hours the workflow refreshes the COS download manifest. Scheduled
+  runs skip the EdgeOne upload when the deployed content digest matches.
+- To republish after a failure, run the workflow on `main` from GitHub Actions.
+  For a lasting rollback, revert the change on `main`. A manual rollback in
+  Makers can be overwritten by the next scheduled sync.
+- Keep `EDGEONE_API_TOKEN` in the `edgeone-production` GitHub environment,
+  restricted to the `main` branch. To rotate it, replace the environment secret,
+  verify a manual run, then revoke the old token in Makers.
+- The separate Tencent server mirror is managed by the client repository's
+  `deploy-tencent-website.yml` workflow.
