@@ -27,7 +27,7 @@ function Hero({ release, preferredPlatform }: HeroProps) {
       <div className="hero-backdrop">
         <picture>
           <source media="(max-width: 639px)" srcSet={heroImageSmall} />
-          <img alt="" decoding="async" fetchPriority="high" src={heroImage} />
+          <img alt="" decoding="async" loading="lazy" fetchPriority="high" src={heroImage} />
         </picture>
       </div>
 
