@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { ArrowUpRight, Check, Copy, Mail, MessageSquare } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import BrandLogo from '@/components/ui/BrandLogo'
@@ -7,15 +7,21 @@ import { CONTACT_EMAIL, DISCORD_URL, NAV_SECTIONS, QQ_GROUP_ID } from '@/lib/con
 function Footer() {
   const { t } = useTranslation()
   const year = new Date().getFullYear()
-  const [copied, setCopied] = useState(false)
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
+  const copied = copyStatus === 'copied'
+
+  useEffect(() => {
+    if (!copied) return
+    const timer = window.setTimeout(() => setCopyStatus('idle'), 1800)
+    return () => window.clearTimeout(timer)
+  }, [copied])
 
   async function handleCopyQQGroup() {
     try {
       await navigator.clipboard.writeText(QQ_GROUP_ID)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 1800)
+      setCopyStatus('copied')
     } catch {
-      setCopied(false)
+      setCopyStatus('failed')
     }
   }
 
@@ -24,7 +30,7 @@ function Footer() {
       <div className="surface surface-glass overflow-hidden px-6 py-8 sm:px-8 sm:py-10">
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 left-1/2 h-48 w-[36rem] -translate-x-1/2 rounded-full bg-acc/14 blur-3xl" />
 
-        <div className="relative grid gap-10 lg:grid-cols-[1.2fr_0.7fr_1.1fr]">
+        <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-[1.2fr_0.7fr_1.1fr]">
           <div>
             <BrandLogo />
             <p className="mt-5 max-w-sm text-[0.92rem] leading-relaxed text-ink-2">{t('footer.tagline')}</p>
@@ -38,12 +44,13 @@ function Footer() {
                   {t(`navbar.links.${item.key}`)}
                 </a>
               ))}
+              <a className="footer-link" href="./privacy.html">{t('footer.privacy')}</a>
             </nav>
           </div>
 
           <div>
             <p className="m-0 font-hud text-[0.7rem] uppercase tracking-[0.14em] text-ink-3">{t('footer.community.title')}</p>
-            <div className="mt-4 grid gap-2">
+            <div className="mt-4 grid grid-cols-1 gap-2">
               <ContactRow
                 action={
                   <a className="btn btn--sm" href={DISCORD_URL} rel="noreferrer" target="_blank">
@@ -66,6 +73,9 @@ function Footer() {
                 icon={<MessageSquare />}
                 title={t('footer.community.qq.title', { id: QQ_GROUP_ID })}
               />
+              <div role="status" className={copyStatus === 'failed' ? 'text-sm text-ink-1' : 'sr-only'}>
+                {copyStatus !== 'idle' && t(`footer.community.qq.${copyStatus}`)}
+              </div>
               <ContactRow
                 action={
                   <a className="btn btn--sm" href={`mailto:${CONTACT_EMAIL}`}>
@@ -95,8 +105,8 @@ function ContactRow({ action, description, icon, title }: { action: ReactNode; d
     <div className="contact-row">
       <span className="icon-tile">{icon}</span>
       <div className="min-w-0 flex-1">
-        <div className="truncate text-[0.92rem] font-bold text-ink-0">{title}</div>
-        <div className="truncate text-xs text-ink-2">{description}</div>
+        <div className="break-words text-[0.92rem] font-bold text-ink-0">{title}</div>
+        <div className="break-words text-xs text-ink-2">{description}</div>
       </div>
       {action}
     </div>

@@ -8,7 +8,7 @@ import HowItWorks from '@/components/HowItWorks'
 import Navbar from '@/components/Navbar'
 import Styles from '@/components/Styles'
 import SupportedGames from '@/components/SupportedGames'
-import { SITE_URL } from '@/lib/constants'
+import { NAV_SECTIONS, SITE_URL } from '@/lib/constants'
 import { FALLBACK_RELEASE_INFO, fetchLatestReleaseInfo } from '@/lib/release'
 import { detectPreferredPlatform, type PlatformId } from '@/lib/platform'
 
@@ -25,6 +25,26 @@ function App() {
   const [preferredPlatform] = useState<PlatformId>(() => detectPreferredPlatform())
   const [release, setRelease] = useState(FALLBACK_RELEASE_INFO)
   const { i18n, t } = useTranslation()
+
+  // A direct link can arrive before React has mounted the target section.
+  useEffect(() => {
+    const section = NAV_SECTIONS.find(({ href }) => href === window.location.hash)
+    if (!section) return
+    const target = document.querySelector(section.href)
+    const controller = new AbortController()
+    const align = () => {
+      if (!controller.signal.aborted && window.location.hash === section.href) {
+        target?.scrollIntoView({ behavior: 'instant' })
+      }
+    }
+    align()
+    // A late web font can reflow the preceding sections. Respect manual scrolling.
+    for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+      window.addEventListener(event, () => controller.abort(), { signal: controller.signal, passive: true })
+    }
+    void document.fonts.ready.then(align).finally(() => controller.abort())
+    return () => controller.abort()
+  }, [])
 
   useEffect(() => {
     const title = t('meta.title')
@@ -80,7 +100,7 @@ function App() {
           <Features preferredPlatform={preferredPlatform} />
           <Styles />
           <SupportedGames />
-          <HowItWorks preferredPlatform={preferredPlatform} />
+          <HowItWorks key={i18n.resolvedLanguage} preferredPlatform={preferredPlatform} />
           <Download preferredPlatform={preferredPlatform} release={release} />
         </div>
       </main>

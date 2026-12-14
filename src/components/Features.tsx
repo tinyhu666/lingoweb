@@ -35,18 +35,18 @@ function Features({ preferredPlatform }: { preferredPlatform: PlatformId }) {
 
         <div className="mt-10 grid gap-4 md:grid-cols-6 lg:grid-cols-12">
           <BentoCard className="md:col-span-6 lg:col-span-7" icon={<Keyboard />} title={t('features.items.hotkey.title')} description={t('features.items.hotkey.desc')}>
-            <div className="my-auto grid gap-2 py-2 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-center">
+            <div className="my-auto grid gap-2 py-2 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:items-center">
               <div className="chat-line">
-                <span className="ch">[ALL]</span>
-                <span className="truncate">{t('features.items.hotkey.in')}</span>
+                <span className="ch">[ALLIES]</span>
+                <span className="min-w-0 break-words">{t('features.items.hotkey.in')}</span>
               </div>
               <div className="flex items-center justify-center gap-2 py-1 text-ink-3">
                 <Kbd keys={hotkey} size="sm" />
-                <ArrowRight className="h-4 w-4 rotate-90 sm:rotate-0" />
+                <ArrowRight className="h-4 w-4 rotate-90 xl:rotate-0" />
               </div>
               <div className="chat-line chat-line--done">
-                <span className="ch">[ALL]</span>
-                <span className="truncate">{t('features.items.hotkey.out')}</span>
+                <span className="ch">[ALLIES]</span>
+                <span className="min-w-0 break-words">{t('features.items.hotkey.out')}</span>
               </div>
             </div>
           </BentoCard>
@@ -56,7 +56,7 @@ function Features({ preferredPlatform }: { preferredPlatform: PlatformId }) {
               {glossaryTags.map((tag, index) => (
                 <li className="flex items-center gap-3 rounded-[10px] border border-white/6 bg-white/[0.03] px-2.5 py-2 text-[0.82rem] font-semibold text-ink-1" key={tag}>
                   <img alt="" className="item-icon" decoding="async" loading="lazy" src={GLOSSARY_ICONS[index % GLOSSARY_ICONS.length]} />
-                  <span className="truncate">{tag}</span>
+                  <span className="min-w-0 break-words">{tag}</span>
                 </li>
               ))}
             </ul>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AnimatePresence, motion } from 'motion/react'
 import { Download, Menu, X } from 'lucide-react'
@@ -8,6 +8,7 @@ import { NAV_SECTIONS, type NavSectionKey } from '@/lib/constants'
 import { cn } from '@/lib/cn'
 
 function Navbar() {
+  const menuButton = useRef<HTMLButtonElement>(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeKey, setActiveKey] = useState<NavSectionKey | null>(null)
@@ -61,6 +62,9 @@ function Navbar() {
       return
     }
 
+    const trigger = menuButton.current
+    const background = document.querySelectorAll<HTMLElement>('main, footer')
+    background.forEach((node) => { node.inert = true })
     const previousOverflow = document.body.style.overflow
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -72,7 +76,9 @@ function Navbar() {
     window.addEventListener('keydown', handleKeyDown)
 
     return () => {
+      background.forEach((node) => { node.inert = false })
       document.body.style.overflow = previousOverflow
+      trigger?.focus({ preventScroll: true })
       window.removeEventListener('keydown', handleKeyDown)
     }
   }, [menuOpen])
@@ -103,7 +109,7 @@ function Navbar() {
               </a>
 
               <nav className="hidden items-center gap-1 lg:flex">
-                {NAV_SECTIONS.map((item) => (
+                {NAV_SECTIONS.filter((item) => item.key !== 'download').map((item) => (
                   <a className={cn('nav-link', activeKey === item.key && 'nav-link--active')} href={item.href} key={item.key}>
                     {t(`navbar.links.${item.key}`)}
                   </a>
@@ -119,6 +125,8 @@ function Navbar() {
               </div>
 
               <button
+                ref={menuButton}
+                aria-controls="mobile-menu"
                 aria-expanded={menuOpen}
                 aria-label={menuOpen ? t('navbar.closeMenu') : t('navbar.menu')}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-white/10 bg-white/[0.04] text-ink-0 lg:hidden"
@@ -136,6 +144,7 @@ function Navbar() {
           <motion.button
             animate={{ opacity: 1 }}
             aria-label={t('navbar.closeMenu')}
+            tabIndex={-1}
             className="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm lg:hidden"
             exit={{ opacity: 0 }}
             initial={{ opacity: 0 }}
@@ -150,20 +159,21 @@ function Navbar() {
         {menuOpen ? (
           <motion.div
             animate={{ opacity: 1, y: 0 }}
-            className="fixed inset-x-0 top-20 z-40 lg:hidden"
+            id="mobile-menu"
+            className="fixed inset-x-0 top-20 z-40 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain pb-3 lg:hidden"
             exit={{ opacity: 0, y: -10 }}
             initial={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}>
             <div className="page-shell">
               <div className="surface surface-glass p-3">
                 <nav className="flex flex-col gap-1">
-                  {NAV_SECTIONS.map((item) => (
+                  {NAV_SECTIONS.filter((item) => item.key !== 'download').map((item) => (
                     <a className="nav-link h-11 text-[1rem]" href={item.href} key={item.key} onClick={() => setMenuOpen(false)}>
                       {t(`navbar.links.${item.key}`)}
                     </a>
                   ))}
                 </nav>
-                <div className="mt-3 flex items-center justify-between gap-3 border-t border-white/8 pt-3">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/8 pt-3">
                   <LanguageSwitcher />
                   <a className="btn btn--primary btn--sm" href="#download" onClick={() => setMenuOpen(false)}>
                     <Download />

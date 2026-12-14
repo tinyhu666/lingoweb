@@ -20,6 +20,11 @@ function LanguageSwitcher({ className }: { className?: string }) {
             className={cn('segmented__item', active && 'is-on')}
             key={language}
             onClick={() => {
+              const url = new URL(window.location.href)
+              if (url.searchParams.has('lng')) {
+                url.searchParams.set('lng', language)
+                window.history.replaceState(window.history.state, '', url)
+              }
               startTransition(() => {
                 void i18n.changeLanguage(language)
               })

@@ -23,7 +23,6 @@ function Hero({ release, preferredPlatform }: HeroProps) {
   const hotkey = getTranslationHotkey(preferredPlatform)
   const primary: Exclude<PlatformId, 'unknown'> = preferredPlatform === 'macos' ? 'macos' : 'windows'
   const secondary: Exclude<PlatformId, 'unknown'> = primary === 'macos' ? 'windows' : 'macos'
-  const detected = preferredPlatform !== 'unknown'
 
   const reveal = (delay: number) =>
     reduceMotion
@@ -56,7 +55,10 @@ function Hero({ release, preferredPlatform }: HeroProps) {
 
         <motion.p className="hero-copy mt-6 max-w-[40rem]" {...reveal(0.16)}>
           {t('hero.subtitleBefore')}
-          <Kbd keys={hotkey} size="sm" />
+          <span className="whitespace-nowrap">
+            <Kbd keys={hotkey} size="sm" />
+            {preferredPlatform === 'unknown' && <> / <Kbd keys={getTranslationHotkey('macos')} size="sm" /></>}
+          </span>
           {t('hero.subtitleAfter')}
         </motion.p>
 
@@ -66,10 +68,10 @@ function Hero({ release, preferredPlatform }: HeroProps) {
             const content = (
               <>
                 <Download />
-                {t(platform === 'windows' ? 'hero.downloadWindows' : 'hero.downloadMac')}
-                {detected && platform === primary && (
-                  <span className="rounded-full bg-white/18 px-2 py-0.5 font-hud text-[0.62rem] uppercase tracking-[0.1em]">
-                    {t('hero.recommended')}
+                {platform === 'windows' ? t('hero.downloadWindows') : (
+                  <span className="flex flex-col leading-tight">
+                    {t('hero.downloadMac')}
+                    <span className="text-xs font-medium">{t('hero.macChip')}</span>
                   </span>
                 )}
               </>
@@ -86,7 +88,7 @@ function Hero({ release, preferredPlatform }: HeroProps) {
           })}
         </motion.div>
 
-        <motion.p className="mt-4 text-sm text-ink-3" {...reveal(0.3)}>
+        <motion.p className="mt-4 text-sm text-ink-1" {...reveal(0.3)}>
           {t('hero.note')}
         </motion.p>
 
@@ -159,10 +161,13 @@ function WindowsDownload({ children, href, primary }: {
         {children}
         <ChevronDown aria-hidden="true" className="transition-transform group-open:rotate-180" />
       </summary>
-      <div className="absolute left-1/2 top-full mt-2 grid w-full min-w-max -translate-x-1/2 rounded-xl border border-white/15 bg-[#151924] p-1.5 shadow-xl" onClick={() => {
+      <div className="absolute left-1/2 top-full mt-2 grid w-full min-w-[min(16rem,90vw)] -translate-x-1/2 rounded-xl border border-white/15 bg-[#151924] p-1.5 shadow-xl" onClick={() => {
         if (ref.current) ref.current.open = false
       }}>
-        <div className="flex px-3 py-1.5"><MicrosoftStoreBadge /></div>
+        <div className="flex flex-col items-start gap-1 px-3 py-2">
+          <MicrosoftStoreBadge />
+          <span className="text-sm text-ink-1">{t('download.windows.storeNote')}</span>
+        </div>
         <a className={option} href={href}>
           <Download size={17} />{t('download.windows.button')}
         </a>

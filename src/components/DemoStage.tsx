@@ -180,6 +180,13 @@ function DemoStage({ hotkeyKeys, className }: DemoStageProps) {
     }
     addLine('stage__line--mate', intro.who, intro.text)
 
+    if (reduce) {
+      addLine('stage__line--me', `[ALLIES] ${youLabel}:`, lines[0].source)
+      if (textRef.current) textRef.current.textContent = lines[0].target
+      setStep(2)
+      return
+    }
+
     const loop = async () => {
       let index = 0
       while (!cancelled) {
@@ -216,7 +223,7 @@ function DemoStage({ hotkeyKeys, className }: DemoStageProps) {
         setClasses(enterRef.current, ['stage__keys--show'])
         await wait(380)
         await pressKeys(enterRef.current)
-        addLine('stage__line--me', `[ALL] ${youLabel}:`, line.target)
+        addLine('stage__line--me', `[ALLIES] ${youLabel}:`, line.target)
         if (textRef.current) {
           textRef.current.textContent = ''
         }
@@ -304,7 +311,7 @@ function DemoStage({ hotkeyKeys, className }: DemoStageProps) {
         <div aria-hidden="true" className="stage__log" ref={logRef} />
         <div className="stage__inputwrap">
           <div aria-hidden="true" className="stage__input" ref={inputRef}>
-            <span className="ch">[ALL]</span>
+            <span className="ch">[ALLIES]</span>
             <span className="stage__text" ref={textRef} />
             <span className="stage__caret" />
             <span className="stage__sweep" ref={sweepRef} />

@@ -3,7 +3,6 @@ import { Download as DownloadIcon, FileArchive, Laptop, Monitor } from 'lucide-r
 import { useTranslation } from 'react-i18next'
 import AnimatedSection from '@/components/ui/AnimatedSection'
 import Button from '@/components/ui/Button'
-import Chip from '@/components/ui/Chip'
 import SectionHeading from '@/components/ui/SectionHeading'
 import mapImage from '@/assets/backdrops/download-map.jpg'
 import type { ReleaseInfo } from '@/lib/release'
@@ -42,11 +41,13 @@ function Download({ release, preferredPlatform }: DownloadProps) {
             icon={<Monitor />}
             meta={t('download.windows.meta')}
             preferred={preferredPlatform === 'windows'}
-            recommendedLabel={t('download.recommended')}
             requirement={t('download.windows.requirement')}
             secondary={
               <>
-                <MicrosoftStoreBadge />
+                <div className="flex flex-col items-center gap-1 py-1">
+                  <MicrosoftStoreBadge />
+                  <span className="text-center text-sm text-ink-1">{t('download.windows.storeNote')}</span>
+                </div>
                 {release.downloads.windowsPortable && (
                   <Button download href={release.downloads.windowsPortable} size="sm" variant="ghost">
                     <FileArchive />
@@ -63,10 +64,12 @@ function Download({ release, preferredPlatform }: DownloadProps) {
             icon={<Laptop />}
             meta={t('download.macos.meta')}
             preferred={preferredPlatform === 'macos'}
-            recommendedLabel={t('download.recommended')}
             requirement={t('download.macos.requirement')}
             title={t('download.macos.title')}
           />
+        </div>
+        <div className="mt-6 text-center text-sm text-ink-1">
+          <a className="underline underline-offset-4" href="./privacy.html">{t('footer.privacy')}</a>
         </div>
       </div>
     </AnimatedSection>
@@ -79,7 +82,6 @@ function PlatformCard({
   icon,
   meta,
   preferred,
-  recommendedLabel,
   requirement,
   secondary,
   title,
@@ -89,7 +91,6 @@ function PlatformCard({
   icon: ReactNode
   meta: string
   preferred: boolean
-  recommendedLabel: string
   requirement: string
   secondary?: ReactNode
   title: string
@@ -101,14 +102,9 @@ function PlatformCard({
           <span className="icon-tile">{icon}</span>
           <div>
             <h3 className="m-0 text-lg font-extrabold text-ink-0">{title}</h3>
-            <p className="m-0 text-sm text-ink-2">{meta}</p>
+            <p className="m-0 text-sm text-ink-1">{meta}</p>
           </div>
         </div>
-        {preferred ? (
-          <Chip dot tone="ok">
-            {recommendedLabel}
-          </Chip>
-        ) : null}
       </div>
 
       <div className="mt-2 flex flex-col gap-2">
@@ -119,7 +115,7 @@ function PlatformCard({
         {secondary}
       </div>
 
-      <p className="m-0 text-xs leading-relaxed text-ink-3">{requirement}</p>
+      <p className="m-0 text-sm leading-relaxed text-ink-1">{requirement}</p>
     </div>
   )
 }

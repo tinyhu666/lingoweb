@@ -113,20 +113,23 @@ function HowItWorks({ preferredPlatform }: { preferredPlatform: PlatformId }) {
     if (!node || typeof IntersectionObserver === 'undefined') {
       return
     }
-    let fired = false
+    let timer: number | undefined
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !fired) {
-          fired = true
+        window.clearTimeout(timer)
+        if (entry.intersectionRatio < 0.45) return
+        // Don't consume the demo while scrolling past it to another section.
+        timer = window.setTimeout(() => {
           observer.disconnect()
           void play()
-        }
+        }, 350)
       },
       { threshold: 0.45 },
     )
     observer.observe(node)
 
     return () => {
+      window.clearTimeout(timer)
       observer.disconnect()
       runRef.current += 1
       playingRef.current = false
@@ -188,7 +191,7 @@ function HowItWorks({ preferredPlatform }: { preferredPlatform: PlatformId }) {
             </div>
             <div className={boxClass}>
               <span className="ch">{t('howItWorks.channel')}</span>
-              <span className="whitespace-pre">{typed}</span>
+              <span className="min-w-0 break-words">{typed}</span>
               <span className="stage__caret" />
             </div>
             <div className={cn('tutorial__keys', keysVisible && 'tutorial__keys--on')}>

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Lingo - 游戏内聊天翻译 | 用母语打字，全队都能看懂",
-    "description": "Lingo 是面向 Windows 与 macOS 的 AI 游戏内聊天翻译客户端：在聊天框正常输入，按一次快捷键，译文直接替换原文，你只管按回车。内置 Dota 2、英雄联盟、守望先锋、魔兽世界术语库，支持中英俄等 9 种语言，免费、无需注册。",
+    "title": "Lingo 游戏聊天翻译｜用中文和外服队友聊天",
+    "description": "在游戏聊天框里打字，按快捷键翻译，确认后按回车发送。Lingo 支持 8 种语言，内置 Dota 2、英雄联盟、守望先锋和魔兽世界词库。Windows 和 Mac 均可免费下载，无需注册。",
     "keywords": "游戏聊天翻译, 游戏内翻译, AI 游戏翻译, 快捷键翻译, Dota 2 翻译, 英雄联盟翻译, 守望先锋翻译, 魔兽世界翻译, 外服聊天翻译, 游戏术语翻译"
   },
   "brand": {
@@ -11,9 +11,18 @@
   "languageSwitcher": {
     "aria": "切换站点语言",
     "languages": {
-      "zh": { "short": "中文", "name": "简体中文" },
-      "en": { "short": "EN", "name": "English" },
-      "ru": { "short": "RU", "name": "Русский" }
+      "zh": {
+        "short": "中文",
+        "name": "简体中文"
+      },
+      "en": {
+        "short": "EN",
+        "name": "English"
+      },
+      "ru": {
+        "short": "RU",
+        "name": "Русский"
+      }
     }
   },
   "navbar": {
@@ -21,36 +30,36 @@
     "closeMenu": "关闭菜单",
     "download": "下载",
     "links": {
-      "features": "核心能力",
+      "features": "功能",
       "styles": "翻译风格",
-      "games": "适用游戏",
-      "howItWorks": "使用流程",
+      "games": "支持的游戏",
+      "howItWorks": "怎么用",
       "download": "下载"
     }
   },
   "hero": {
-    "eyebrow": "AI 游戏内聊天翻译",
-    "title": "用母语打字，\n全队都能看懂",
-    "subtitleBefore": "在游戏聊天框里正常输入，按下 ",
-    "subtitleAfter": "，Lingo 把它翻译成队友的语言并替换原文。你只管按回车。",
+    "eyebrow": "AI 游戏聊天翻译",
+    "title": "用中文打字，\n和外服队友聊天",
+    "subtitleBefore": "在聊天框里打好字，按",
+    "subtitleAfter": "翻译。确认译文后，按回车发送。",
     "downloadWindows": "下载 Windows 版",
-    "downloadMac": "下载 macOS 版",
-    "recommended": "当前设备",
-    "note": "免费 · 无需注册 · 安装即用",
+    "downloadMac": "下载 Mac 版",
+    "note": "免费使用 · 无需注册 · 翻译时需要联网",
     "facts": {
       "hotkey": "默认快捷键",
       "languages": "翻译语言",
-      "languagesValue": "9 种",
-      "games": "游戏术语库",
+      "languagesValue": "8 种",
+      "games": "专用词库",
       "gamesValue": "4 款游戏",
       "platforms": "支持平台",
       "platformsValue": "Windows · macOS"
-    }
+    },
+    "macChip": "仅限 Apple 芯片"
   },
   "stage": {
     "game": "Dota 2",
-    "allChat": "聊天框",
-    "live": "Live",
+    "allChat": "队伍聊天",
+    "live": "演示",
     "you": "你",
     "steps": {
       "type": "输入内容",
@@ -58,42 +67,75 @@
       "replace": "译文替换",
       "send": "回车发送"
     },
-    "intro": { "who": "[ALLIES] Dendi:", "text": "ward river pls" },
+    "intro": {
+      "who": "[ALLIES] Dendi:",
+      "text": "ward river pls"
+    },
     "lines": [
-      { "source": "兄弟们集合打肉山", "target": "let's stack rosh", "mate": "Kuro", "reply": "omw" },
-      { "source": "开大了，跟上", "target": "ult ready, follow up", "mate": "Miracle", "reply": "go go" },
-      { "source": "中路没人，小心", "target": "mid missing, care", "mate": "Yatoro", "reply": "ty" },
-      { "source": "去打野，别送", "target": "farm jungle, don't feed", "mate": "Collapse", "reply": "ok ok" }
+      {
+        "source": "集合，打肉山！",
+        "target": "Group up for Rosh.",
+        "mate": "Kuro",
+        "reply": "omw"
+      },
+      {
+        "source": "我开大了，跟上！",
+        "target": "I just ulted. Go in!",
+        "mate": "Miracle",
+        "reply": "go go"
+      },
+      {
+        "source": "中路人不见了，小心。",
+        "target": "Mid missing, careful.",
+        "mate": "Yatoro",
+        "reply": "ty"
+      },
+      {
+        "source": "去刷野，别送了。",
+        "target": "Farm the jungle. Stop feeding.",
+        "mate": "Collapse",
+        "reply": "ok ok"
+      }
     ]
   },
   "features": {
-    "eyebrow": "核心能力",
-    "title": "一次快捷键，\n把沟通压缩到最短。",
-    "subtitle": "专为游戏内团队沟通打磨：复制、翻译、回填一气呵成。",
+    "eyebrow": "功能",
+    "title": "不用切出游戏，\n按一下就能翻译",
+    "subtitle": "译文会替换聊天框里的原文。你可以先改一改，再发给队友。",
     "items": {
       "hotkey": {
-        "title": "快捷键翻译，译文原地替换",
-        "desc": "按下快捷键，译文直接替换聊天框里的原文。不会自动发送，发不发由你决定。",
-        "in": "兄弟们集合打肉山",
-        "out": "let's stack rosh"
+        "title": "一键翻译",
+        "desc": "按下快捷键，原文就会换成译文。按回车才会发送。",
+        "in": "集合，打肉山！",
+        "out": "Group up for Rosh."
       },
       "glossary": {
-        "title": "懂游戏的术语库",
-        "desc": "英雄、物品、技能的官方名称和玩家俗称都认得，BKB、开雾、肉山不会被直译。",
-        "tags": ["BKB · 黑皇杖", "Blink · 跳刀", "TP · 回城卷轴", "Aegis · 不朽之守护", "Ward · 眼"]
+        "title": "游戏术语也能翻",
+        "desc": "选好游戏，Lingo 就能按游戏里的说法翻译「跳刀」「开雾」这些词。",
+        "tags": [
+          "BKB · 黑皇杖",
+          "Blink · 跳刀",
+          "TP · 回城卷轴",
+          "Aegis · 不朽之守护",
+          "Ward · 眼"
+        ]
       },
       "styles": {
         "title": "三种翻译风格",
-        "desc": "普通、职业、喷子，点一下切换，下一句立即生效。"
+        "desc": "想好好商量，还是直接报点？在 Lingo 里选好风格，下一句就会用上。"
       },
       "phrases": {
         "title": "常用语快捷键",
-        "desc": "高频喊话绑定独立快捷键，一键发出。",
-        "samples": ["gg wp", "care mid", "rosh now"]
+        "desc": "给常说的话设个快捷键。按一下填进聊天框，再按回车发送。",
+        "samples": [
+          "gg wp",
+          "care mid",
+          "rosh now"
+        ]
       },
       "languages": {
-        "title": "9 种语言互译",
-        "desc": "中、英、俄、日、韩等 9 种语言，任意方向互译。",
+        "title": "支持 8 种语言",
+        "desc": "玩东南亚服时，还可以选「东南亚英语」。",
         "list": {
           "zh": "中文",
           "en-SEA": "东南亚英语",
@@ -107,57 +149,48 @@
         }
       },
       "zeroSetup": {
-        "title": "安装即用",
-        "desc": "无需注册，打开就能用，自动更新。"
+        "title": "无需注册",
+        "desc": "无需配置 API 密钥。启动 Lingo 时会自动检查更新。"
       },
       "safe": {
-        "title": "不碰游戏进程",
-        "desc": "只用系统剪贴板和键盘事件，不注入游戏，不替你发送。"
+        "title": "由你决定何时发送",
+        "desc": "Lingo 只把译文填回聊天框，不会替你按回车。"
       }
     }
   },
   "styles": {
     "eyebrow": "翻译风格",
-    "title": "同一句话，三种说法。",
-    "subtitle": "点击卡片切换风格，下方实时生成示例。",
-    "liveChip": "切换即时生效",
-    "inputLabel": "示例 · 输入",
-    "outputLabel": "输出",
-    "previewSource": "兄弟们打野去中路抓人",
+    "title": "同一句话，三种说法",
+    "subtitle": "选一种风格，看看译文有什么不同。",
+    "liveChip": "示例预览",
+    "inputLabel": "原文",
+    "outputLabel": "译文",
+    "previewSource": "能来中路抓一下吗？",
     "modes": {
       "auto": {
         "title": "普通",
         "tag": "默认",
-        "desc": "自然、稳妥、好理解，像正常队友在清楚地说话。",
-        "src": "gank top, follow up",
-        "out": "gank top, follow up",
-        "note": "保留游戏术语，不改语气",
-        "preview": "jungler gank mid, come"
+        "desc": "像平时和队友聊天一样，保留原来的语气。",
+        "preview": "Can you come gank mid?"
       },
       "pro": {
         "title": "职业",
-        "tag": "推荐对局使用",
-        "desc": "术语更硬，句子更短，像高分局里的指令。",
-        "src": "兄弟们打野去中路抓人",
-        "out": "gank mid, jungler",
-        "note": "术语优先 · 缩写更短",
-        "preview": "gank mid, jungler"
+        "tag": "简短直接",
+        "desc": "多用游戏里的简称，方便团战时报点、喊人。",
+        "preview": "Gank mid."
       },
       "toxic": {
         "title": "喷子",
-        "tag": "慎用 · 可能被举报",
-        "desc": "语气更冲、压力更足，但仍保持游戏内可用。",
-        "src": "这SB打野不来抓人",
-        "out": "this trash jungler never ganks lmao",
-        "note": "禁用区：比赛 / OB",
-        "preview": "jungler, mid is free, wake up lmao"
+        "tag": "慎用",
+        "desc": "说话更冲，容易惹队友生气，也可能被举报。",
+        "preview": "Come gank mid for once!"
       }
     }
   },
   "howItWorks": {
-    "eyebrow": "使用流程",
-    "title": "三步，不离开游戏。",
-    "subtitle": "整个过程光标不离开聊天框。",
+    "eyebrow": "怎么用",
+    "title": "从打字到发送，只需三步",
+    "subtitle": "打开队伍聊天框，跟着演示试一次。",
     "play": "播放演示",
     "steps": [
       {
@@ -169,19 +202,19 @@
         "desc": "默认 macOS ⌘+T、Windows Alt+T，可自定义。"
       },
       {
-        "title": "译文替换原文",
-        "desc": "确认译文后，由你按回车发送。"
+        "title": "检查译文，按回车发送",
+        "desc": "想换个说法？发送前还可以改。"
       }
     ],
-    "channel": "[ALL]",
-    "mockText": "兄弟们集合打肉山",
-    "resultText": "let's stack rosh",
+    "channel": "[ALLIES]",
+    "mockText": "集合，打肉山！",
+    "resultText": "Group up for Rosh.",
     "pressingKeys": "按下组合键",
     "translating": "翻译中 …",
     "doneSend": "完成 · 回车发送",
     "safety": {
-      "title": "不影响游戏防作弊",
-      "desc": "只用系统剪贴板和键盘事件，不注入游戏进程。"
+      "title": "翻译是怎么完成的？",
+      "desc": "Lingo 通过系统剪贴板和快捷键读取文字，在线翻译后填回原处，无需向游戏进程注入代码。"
     },
     "hud": {
       "score": "Radiant 23 : 19 Dire",
@@ -189,77 +222,104 @@
       "roshan": "Roshan alive"
     },
     "log": [
-      { "who": "[ALLIES] Kuro:", "text": "push top after this", "tone": "ally" },
-      { "who": "[ALL] Dendi:", "text": "gg ez mid", "tone": "enemy" },
-      { "who": "[ALLIES] Miracle:", "text": "ward river pls", "tone": "ally" }
+      {
+        "who": "[ALLIES] Kuro:",
+        "text": "push top after this",
+        "tone": "ally"
+      },
+      {
+        "who": "[ALL] Dendi:",
+        "text": "gg ez mid",
+        "tone": "enemy"
+      },
+      {
+        "who": "[ALLIES] Miracle:",
+        "text": "ward river pls",
+        "tone": "ally"
+      }
     ]
   },
   "games": {
-    "eyebrow": "适用游戏",
-    "title": "为四款游戏准备了术语，\n其他游戏也能用。",
-    "subtitle": "选择当前游戏，翻译自动贴近它的说法；其他游戏用通用模式。",
+    "eyebrow": "支持的游戏",
+    "title": "四款游戏，四套专用词库",
+    "subtitle": "在 Lingo 里选好游戏，翻译时就会用上对应的术语。",
     "glossaryLabel": "术语库",
     "items": {
       "dota2": {
         "name": "Dota 2",
-        "desc": "开雾、BKB、撤退、接团，译出来就是队友常说的话。",
+        "desc": "开雾抓人、集合打肉山，用平时的说法就行。",
         "terms": "英雄 · 物品 · 战术"
       },
       "lol": {
         "name": "英雄联盟",
-        "desc": "对线、打野、资源团、集火，表达更自然。",
+        "desc": "叫打野来抓中，或提醒队友准备打龙。",
         "terms": "英雄 · 装备 · 召唤师技能"
       },
       "overwatch": {
         "name": "守望先锋",
-        "desc": "报点、集火、重组、进攻，消息更短更清楚。",
+        "desc": "报位置、喊集火，团灭后再叫队友集合。",
         "terms": "英雄 · 战术"
       },
       "wow": {
         "name": "魔兽世界",
-        "desc": "副本、集合、组队沟通，发送前先理顺。",
+        "desc": "下副本前约好集合地点，开怪前分配好打断。",
         "terms": "职业 · 副本沟通"
       },
       "other": {
         "name": "其他游戏",
-        "desc": "通用模式，适合任何有文字聊天的多人游戏。"
+        "desc": "玩别的游戏时，在 Lingo 里选「其他游戏」即可。"
       }
     }
   },
   "download": {
     "eyebrow": "下载",
-    "title": "下载 Lingo，\n用在下一局。",
-    "subtitle": "Windows 与 macOS 均可使用，安装后自动更新。",
-    "recommended": "当前设备推荐",
+    "title": "下载 Lingo",
+    "subtitle": "选择适合你电脑的版本。翻译需要联网，无需注册。",
     "windows": {
       "title": "Windows",
       "meta": "Windows 10 及以上 · x64",
       "button": "下载安装包 (.exe)",
       "store": "从 Microsoft Store 获取",
       "portable": "便携版 ZIP",
-      "requirement": "需要 WebView2 Runtime（Windows 11 已内置）。商店版需要 Windows 11。"
+      "requirement": "安装包和便携版需要 WebView2 运行时，Windows 11 已内置。",
+      "storeNote": "商店版需要 Windows 11"
     },
     "macos": {
       "title": "macOS",
-      "meta": "macOS 10.13 及以上 · Apple Silicon",
+      "meta": "仅支持搭载 Apple 芯片的 Mac",
       "button": "下载 macOS 版",
-      "requirement": "首次运行请在「系统设置」中授予辅助功能权限。"
+      "requirement": "首次使用时，请在「系统设置」中允许 Lingo 使用辅助功能。"
     }
   },
   "footer": {
-    "tagline": "按一次快捷键，译文替换原文。面向 Windows 与 macOS 的游戏内聊天翻译。",
+    "tagline": "在游戏聊天框里翻译消息，确认后再发给队友。",
     "product": {
       "title": "产品"
     },
     "community": {
       "title": "社区与反馈",
-      "discord": { "title": "Discord", "desc": "更新公告与交流", "action": "加入" },
-      "qq": { "title": "QQ 群 {{id}}", "desc": "中文用户交流与反馈", "action": "复制群号", "copied": "已复制" },
-      "email": { "title": "邮箱", "desc": "反馈问题或合作沟通", "action": "发邮件" }
+      "discord": {
+        "title": "Discord",
+        "desc": "更新公告与交流",
+        "action": "加入"
+      },
+      "qq": {
+        "title": "QQ 群 {{id}}",
+        "desc": "中文用户交流与反馈",
+        "action": "复制群号",
+        "copied": "已复制",
+        "failed": "复制失败，请手动复制群号。"
+      },
+      "email": {
+        "title": "邮箱",
+        "desc": "反馈问题或合作沟通",
+        "action": "发邮件"
+      }
     },
     "legal": {
       "copyright": "© {{year}} Lingo",
       "valve": "Dota 2 及相关美术素材 © Valve Corporation，仅用于展示。Lingo 与 Valve 无关联。"
-    }
+    },
+    "privacy": "隐私政策"
   }
 }

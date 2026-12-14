@@ -91,17 +91,7 @@ function Styles() {
                   </div>
                 </div>
                 <p>{t(`styles.modes.${id}.desc`)}</p>
-                <div className="tone__sample">
-                  <div className="in">
-                    <span className="lab">In</span>
-                    <span className="truncate">{t(`styles.modes.${id}.src`)}</span>
-                  </div>
-                  <div className="out">
-                    <span className="lab">Out</span>
-                    <span className="truncate">{t(`styles.modes.${id}.out`)}</span>
-                  </div>
-                </div>
-                <div className="tone__note">· {t(`styles.modes.${id}.note`)}</div>
+                <span className="tone__sample">{t(`styles.modes.${id}.preview`)}</span>
               </button>
             )
           })}
@@ -111,7 +101,7 @@ function Styles() {
           <div>
             <span className="tone-preview__lab">{t('styles.inputLabel')}</span>
             <div className="tone-preview__box">
-              <span className="ch">[ALL]</span>
+              <span className="ch">[ALLIES]</span>
               <span>{t('styles.previewSource')}</span>
             </div>
           </div>
@@ -123,8 +113,9 @@ function Styles() {
               {t('styles.outputLabel')} · {t(`styles.modes.${active}.title`)}
             </span>
             <div aria-live="polite" className="tone-preview__box">
-              <span className="ch">[ALL]</span>
-              <span>{shown}</span>
+              <span className="ch">[ALLIES]</span>
+              <span aria-hidden="true">{shown}</span>
+              <span className="sr-only">{target}</span>
               <span aria-hidden="true" className="tone-preview__caret" />
             </div>
           </div>

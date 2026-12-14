@@ -16,10 +16,10 @@ function AnimatedSection({ children, className, delay = 0, id }: AnimatedSection
     <motion.section
       className={cn('section-shell', className)}
       id={id}
-      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+      initial={reduceMotion ? false : { opacity: 0 }}
       transition={{ duration: 0.55, delay, ease: [0.2, 0.8, 0.2, 1] }}
-      viewport={{ once: true, amount: 0.15 }}
-      whileInView={{ opacity: 1, y: 0 }}>
+      viewport={{ once: true, amount: 0.05 }}
+      whileInView={{ opacity: 1 }}>
       {children}
     </motion.section>
   )

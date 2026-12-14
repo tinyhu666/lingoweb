@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Lingo - In-Game Chat Translation | Type in your language, the whole team reads it",
-    "description": "Lingo is an AI in-game chat translation client for Windows and macOS. Type normally in the chat box, press one hotkey, and the translation replaces your text in place. Built-in glossaries for Dota 2, League of Legends, Overwatch and World of Warcraft, 9 languages, free with no sign-up.",
+    "title": "Lingo | In-game chat translation",
+    "description": "Translate messages in game chat with one hotkey. Review the translation before you send it. Lingo supports 8 languages and is free for Windows and Mac.",
     "keywords": "game chat translation, in-game translator, AI game translator, hotkey translation, Dota 2 translator, League of Legends translator, Overwatch translator, World of Warcraft translator, team chat translation, game glossary"
   },
   "brand": {
@@ -11,9 +11,18 @@
   "languageSwitcher": {
     "aria": "Switch site language",
     "languages": {
-      "zh": { "short": "中文", "name": "Chinese" },
-      "en": { "short": "EN", "name": "English" },
-      "ru": { "short": "RU", "name": "Russian" }
+      "zh": {
+        "short": "中文",
+        "name": "Chinese"
+      },
+      "en": {
+        "short": "EN",
+        "name": "English"
+      },
+      "ru": {
+        "short": "RU",
+        "name": "Russian"
+      }
     }
   },
   "navbar": {
@@ -29,28 +38,28 @@
     }
   },
   "hero": {
-    "eyebrow": "AI in-game chat translation",
-    "title": "Type in your language.\nThe whole team reads it.",
-    "subtitleBefore": "Type normally in the game chat, press ",
-    "subtitleAfter": ", and Lingo rewrites it in your teammates’ language right in the box. You just hit Enter.",
+    "eyebrow": "AI game chat translator",
+    "title": "Type in your language.\nChat in theirs.",
+    "subtitleBefore": "Type your message in game chat and press ",
+    "subtitleAfter": ". Check the translation, then hit Enter to send it.",
     "downloadWindows": "Download for Windows",
-    "downloadMac": "Download for macOS",
-    "recommended": "Your device",
-    "note": "Free · No sign-up · Works right after install",
+    "downloadMac": "Download for Mac",
+    "note": "Free to use · No account needed · Internet required",
     "facts": {
-      "hotkey": "Default hotkey",
+      "hotkey": "Shortcut",
       "languages": "Languages",
-      "languagesValue": "9",
-      "games": "Game glossaries",
+      "languagesValue": "8",
+      "games": "Glossaries",
       "gamesValue": "4 games",
       "platforms": "Platforms",
       "platformsValue": "Windows · macOS"
-    }
+    },
+    "macChip": "Apple silicon only"
   },
   "stage": {
     "game": "Dota 2",
-    "allChat": "All chat",
-    "live": "Live",
+    "allChat": "Team chat",
+    "live": "Demo",
     "you": "You",
     "steps": {
       "type": "Type",
@@ -58,42 +67,75 @@
       "replace": "Replaced",
       "send": "Send"
     },
-    "intro": { "who": "[ALLIES] Dendi:", "text": "插个河道眼" },
+    "intro": {
+      "who": "[ALLIES] Dendi:",
+      "text": "插个河道眼"
+    },
     "lines": [
-      { "source": "let's stack rosh", "target": "集合打肉山", "mate": "Kuro", "reply": "来了" },
-      { "source": "ult ready, follow up", "target": "大招好了，跟上", "mate": "Miracle", "reply": "冲" },
-      { "source": "mid missing, care", "target": "中路没人，小心", "mate": "Yatoro", "reply": "收到" },
-      { "source": "farm jungle, don't feed", "target": "去打野，别送", "mate": "Collapse", "reply": "好" }
+      {
+        "source": "Group up for Rosh.",
+        "target": "集合，打肉山！",
+        "mate": "Kuro",
+        "reply": "来了"
+      },
+      {
+        "source": "I just ulted. Go in!",
+        "target": "我开大了，跟上！",
+        "mate": "Miracle",
+        "reply": "冲"
+      },
+      {
+        "source": "Mid missing, careful.",
+        "target": "中路人不见了，小心。",
+        "mate": "Yatoro",
+        "reply": "收到"
+      },
+      {
+        "source": "Farm the jungle. Stop feeding.",
+        "target": "去刷野，别送了。",
+        "mate": "Collapse",
+        "reply": "好"
+      }
     ]
   },
   "features": {
     "eyebrow": "Features",
-    "title": "One hotkey.\nThe shortest path to being understood.",
-    "subtitle": "Built for in-game team chat: copy, translate and fill back in one motion.",
+    "title": "Translate without leaving the game.",
+    "subtitle": "The translation appears right in the chat box. You can edit it before you send it.",
     "items": {
       "hotkey": {
-        "title": "Hotkey translation, replaced in place",
-        "desc": "Press the hotkey and the translation replaces your text in the chat box. It never sends for you; you hit Enter.",
-        "in": "let's stack rosh",
-        "out": "集合打肉山"
+        "title": "One hotkey to translate",
+        "desc": "Press the shortcut to translate your message. Nothing gets sent until you hit Enter.",
+        "in": "Group up for Rosh.",
+        "out": "集合，打肉山！"
       },
       "glossary": {
-        "title": "A glossary that knows the game",
-        "desc": "Official hero, item and ability names plus player slang. BKB, smoke and rosh keep their meaning.",
-        "tags": ["BKB · Black King Bar", "Blink · Blink Dagger", "TP · Town Portal", "Aegis · of the Immortal", "Ward · Observer"]
+        "title": "Game-specific terms",
+        "desc": "Choose your game so Lingo knows what you mean by “Blink,” “smoke,” or “Rosh.”",
+        "tags": [
+          "BKB · Black King Bar",
+          "Blink · Blink Dagger",
+          "TP · Town Portal Scroll",
+          "Aegis · Aegis of the Immortal",
+          "Obs · Observer Ward"
+        ]
       },
       "styles": {
-        "title": "Three output styles",
-        "desc": "Normal, Pro or Toxic. One click, and the next line uses it."
+        "title": "Three tones",
+        "desc": "Switch between casual chat, short calls and trash talk."
       },
       "phrases": {
-        "title": "Phrase hotkeys",
-        "desc": "Bind your frequent calls to their own shortcuts and fire them instantly.",
-        "samples": ["gg wp", "care mid", "rosh now"]
+        "title": "Shortcuts for quick calls",
+        "desc": "Set a shortcut for each call. Press it to paste the line into chat, then hit Enter to send.",
+        "samples": [
+          "gg wp",
+          "care mid",
+          "rosh now"
+        ]
       },
       "languages": {
-        "title": "9 languages, any direction",
-        "desc": "Chinese, English, Russian, Japanese, Korean and more.",
+        "title": "8 languages",
+        "desc": "Playing on SEA servers? Choose SEA English.",
         "list": {
           "zh": "Chinese",
           "en-SEA": "SEA English",
@@ -107,57 +149,48 @@
         }
       },
       "zeroSetup": {
-        "title": "Works right after install",
-        "desc": "No account, nothing to configure, updates itself."
+        "title": "No account needed",
+        "desc": "No API key to set up. The desktop app checks for updates when it starts."
       },
       "safe": {
-        "title": "Never touches the game",
-        "desc": "Only the OS clipboard and keyboard events. No injection, no auto-send."
+        "title": "You decide when to send",
+        "desc": "Lingo puts the translation in the chat box and leaves the Enter key to you."
       }
     }
   },
   "styles": {
     "eyebrow": "Translation styles",
-    "title": "One line, three ways to say it.",
-    "subtitle": "Click a card to switch; the preview types out the result.",
-    "liveChip": "Changes apply live",
-    "inputLabel": "Example · input",
-    "outputLabel": "Output",
-    "previewSource": "come gank mid lane",
+    "title": "One message, three tones.",
+    "subtitle": "Pick a style to compare translations.",
+    "liveChip": "Preview",
+    "inputLabel": "Original",
+    "outputLabel": "Translation",
+    "previewSource": "Can you come gank mid?",
     "modes": {
       "auto": {
         "title": "Normal",
         "tag": "Default",
-        "desc": "Natural and easy to read, like a teammate speaking clearly.",
-        "src": "gank top, follow up",
-        "out": "gank top, follow up",
-        "note": "Keeps game jargon, tone unchanged",
-        "preview": "jungler gank mid, come"
+        "desc": "Keeps your tone and the terms your team uses.",
+        "preview": "能来中路抓一下吗？"
       },
       "pro": {
         "title": "Pro",
-        "tag": "Recommended in match",
-        "desc": "Denser terminology and shorter calls for coordinated play.",
-        "src": "come gank mid lane",
-        "out": "gank mid, jungler",
-        "note": "Jargon-first · short calls",
-        "preview": "gank mid, jungler"
+        "tag": "Short and direct",
+        "desc": "Short calls and familiar abbreviations for fast-paced fights.",
+        "preview": "来抓中。"
       },
       "toxic": {
         "title": "Toxic",
-        "tag": "Use with care · may get reported",
-        "desc": "Sharper and more confrontational, while staying in-game usable.",
-        "src": "this trash jungler never ganks",
-        "out": "this trash jungler never ganks lmao",
-        "note": "Disabled in: tournaments / spectating",
-        "preview": "jungler, mid is free, wake up lmao"
+        "tag": "Use with care",
+        "desc": "Adds a jab. You might get reported for it.",
+        "preview": "倒是来抓次中啊！"
       }
     }
   },
   "howItWorks": {
     "eyebrow": "How it works",
-    "title": "Three steps. Never leave the game.",
-    "subtitle": "The cursor never leaves the chat box.",
+    "title": "Three steps to send a message.",
+    "subtitle": "Open team chat and follow along.",
     "play": "Play demo",
     "steps": [
       {
@@ -169,19 +202,19 @@
         "desc": "⌘+T on macOS, Alt+T on Windows, or your own combination."
       },
       {
-        "title": "The translation replaces your text",
-        "desc": "Review it, then press Enter yourself."
+        "title": "Check the translation and send",
+        "desc": "Edit the text if needed, then hit Enter."
       }
     ],
-    "channel": "[ALL]",
-    "mockText": "let's stack rosh",
-    "resultText": "集合打肉山",
+    "channel": "[ALLIES]",
+    "mockText": "Group up for Rosh.",
+    "resultText": "集合，打肉山！",
     "pressingKeys": "Pressing the hotkey",
     "translating": "Translating …",
     "doneSend": "Done · press Enter",
     "safety": {
-      "title": "Anti-cheat friendly",
-      "desc": "Only the OS clipboard and keyboard events. Nothing is injected into the game."
+      "title": "How translation works",
+      "desc": "Lingo uses the clipboard and keyboard shortcuts to send text for online translation and paste it back. It injects no code into the game."
     },
     "hud": {
       "score": "Radiant 23 : 19 Dire",
@@ -189,77 +222,104 @@
       "roshan": "Roshan alive"
     },
     "log": [
-      { "who": "[ALLIES] Kuro:", "text": "上路推完回来", "tone": "ally" },
-      { "who": "[ALL] Dendi:", "text": "gg ez mid", "tone": "enemy" },
-      { "who": "[ALLIES] Miracle:", "text": "插个河道眼", "tone": "ally" }
+      {
+        "who": "[ALLIES] Kuro:",
+        "text": "上路推完回来",
+        "tone": "ally"
+      },
+      {
+        "who": "[ALL] Dendi:",
+        "text": "gg ez mid",
+        "tone": "enemy"
+      },
+      {
+        "who": "[ALLIES] Miracle:",
+        "text": "插个河道眼",
+        "tone": "ally"
+      }
     ]
   },
   "games": {
     "eyebrow": "Games",
-    "title": "Glossaries for four games.\nWorks in any other.",
-    "subtitle": "Pick your game and translations follow its lingo. Any other game runs in generic mode.",
+    "title": "Built-in glossaries for four games.",
+    "subtitle": "Select your game in Lingo to use its glossary.",
     "glossaryLabel": "Glossary",
     "items": {
       "dota2": {
         "name": "Dota 2",
-        "desc": "Smoke, BKB, retreat and fight calls come out the way players say them.",
+        "desc": "Call for a smoke gank or get your team together for Rosh.",
         "terms": "Heroes · Items · Tactics"
       },
       "lol": {
         "name": "League of Legends",
-        "desc": "Lane, jungle, objective and focus calls, phrased naturally.",
+        "desc": "Ask for a gank mid or tell your team to set up for dragon.",
         "terms": "Champions · Items · Summoner spells"
       },
       "overwatch": {
         "name": "Overwatch",
-        "desc": "Position, focus, regroup and push calls, kept short.",
+        "desc": "Call out a flanker, focus a target or ask your team to regroup.",
         "terms": "Heroes · Tactics"
       },
       "wow": {
         "name": "World of Warcraft",
-        "desc": "Raid, party and regroup messages, tidied before you send.",
+        "desc": "Pick a meeting spot or sort out interrupts before the pull.",
         "terms": "Classes · Dungeon chat"
       },
       "other": {
         "name": "Other games",
-        "desc": "Generic mode for any multiplayer game with text chat."
+        "desc": "Playing something else? Select “Other Game” in Lingo."
       }
     }
   },
   "download": {
     "eyebrow": "Download",
-    "title": "Get Lingo\nfor your next match.",
-    "subtitle": "Available for Windows and macOS. Updates itself after install.",
-    "recommended": "Best match for your device",
+    "title": "Get Lingo",
+    "subtitle": "Choose a version for your computer. You’ll need an internet connection to translate.",
     "windows": {
       "title": "Windows",
       "meta": "Windows 10 or later · x64",
       "button": "Download installer (.exe)",
       "store": "Get it from Microsoft Store",
       "portable": "Portable ZIP",
-      "requirement": "Requires the WebView2 Runtime (built into Windows 11). The Store version requires Windows 11."
+      "requirement": "The installer and portable version require WebView2, included with Windows 11.",
+      "storeNote": "Store version requires Windows 11"
     },
     "macos": {
       "title": "macOS",
-      "meta": "macOS 10.13 or later · Apple Silicon",
+      "meta": "Macs with Apple silicon only",
       "button": "Download for macOS",
-      "requirement": "On first launch, grant Accessibility permission in System Settings."
+      "requirement": "On first launch, grant Lingo Accessibility access in System Settings."
     }
   },
   "footer": {
-    "tagline": "One hotkey, and the translation replaces your text. In-game chat translation for Windows and macOS.",
+    "tagline": "Translate messages in game chat and review them before you send.",
     "product": {
       "title": "Product"
     },
     "community": {
       "title": "Community & feedback",
-      "discord": { "title": "Discord", "desc": "Announcements and discussion", "action": "Join" },
-      "qq": { "title": "QQ group {{id}}", "desc": "Chinese community and feedback", "action": "Copy number", "copied": "Copied" },
-      "email": { "title": "Email", "desc": "Bug reports and partnerships", "action": "Write" }
+      "discord": {
+        "title": "Discord",
+        "desc": "Announcements and discussion",
+        "action": "Join"
+      },
+      "qq": {
+        "title": "QQ group {{id}}",
+        "desc": "Chinese community and feedback",
+        "action": "Copy number",
+        "copied": "Copied",
+        "failed": "Couldn’t copy. Select the group number and copy it manually."
+      },
+      "email": {
+        "title": "Email",
+        "desc": "Bug reports and partnerships",
+        "action": "Email us"
+      }
     },
     "legal": {
       "copyright": "© {{year}} Lingo",
       "valve": "Dota 2 and related artwork © Valve Corporation, shown for illustration only. Lingo is not affiliated with Valve."
-    }
+    },
+    "privacy": "Privacy policy (Chinese)"
   }
 }
