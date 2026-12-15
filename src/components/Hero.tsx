@@ -43,7 +43,7 @@ function Hero({ release, preferredPlatform }: HeroProps) {
         </h1>
 
         <p className="hero-copy mt-6">
-          <span className="hidden sm:block">
+          <span className="hero-instruction max-sm:hidden">
             {t('hero.subtitleBefore')}
             <span className="hero-shortcut">
               <Kbd keys={hotkey} size="sm" />

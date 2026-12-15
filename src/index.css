@@ -652,6 +652,22 @@
     text-wrap: balance;
   }
 
+  /* Leave room for both shortcuts when the platform is unknown. */
+  .hero-copy:lang(zh) {
+    max-inline-size: min(100%, 44rem);
+  }
+
+  .hero-instruction {
+    display: block;
+  }
+
+  /* Center the keycaps against the full Chinese line box. */
+  .hero-instruction:lang(zh) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .hero-shortcut,
   .hero-action {
     display: inline-flex;
